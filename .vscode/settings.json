@@ -3,5 +3,10 @@
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
+  },
+  "workbench.colorCustomizations": {
+    "activityBar.background": "#1F3221",
+    "titleBar.activeBackground": "#2B462E",
+    "titleBar.activeForeground": "#F9FBF9"
   }
 }
