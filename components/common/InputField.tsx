@@ -38,7 +38,7 @@ export default function InputField({
 
   return (
     <View className="mb-4">
-      <Text className="text-neutral-200 mb-2 text-sm font-medium font-sans">
+      <Text className="text-[#0b077e] mb-2 text-sm font-medium font-sans">
         {label}
       </Text>
 
@@ -48,7 +48,7 @@ export default function InputField({
           // Default Border
           "bg-white/10 border-white/10",
           // Focus Border (Changes to Highlight color)
-          isFocused ? "border-highlight bg-white/15" : "border-white/10",
+          isFocused ? "border-[#0500A0] bg-white/25": "border-white/90",
           // Error Border (Overrides focus if error exists)
           error ? "border-error" : ""
         )}
@@ -57,18 +57,18 @@ export default function InputField({
           name={icon}
           size={20}
           // Icon color changes on focus - using highlight (#ff8a40) and neutral tones
-          color={error ? "#ef4444" : isFocused ? "#ff8a40" : "#d4d4d8"}
+          color={error ? "#ef4444" : isFocused ? "#0500A0" : "#d4d4d8"}
         />
 
         <TextInput
           value={value}
           onChangeText={onChangeText}
           placeholder={placeholder}
-          placeholderTextColor="#737373"
+          placeholderTextColor="#0b077e"
           keyboardType={keyboardType}
           autoCapitalize={autoCapitalize}
           secureTextEntry={secureTextEntry}
-          className="flex-1 py-4 px-3 text-white text-base font-sans"
+          className="flex-1 py-4 px-3 text-[#0b077e] text-base font-sans"
           // Handle Focus State
           onFocus={() => setIsFocused(true)}
           onBlur={() => {
@@ -82,7 +82,7 @@ export default function InputField({
             <Ionicons
               name={showPassword ? "eye-outline" : "eye-off-outline"}
               size={20}
-              color={isFocused ? "#ff8a40" : "#d4d4d8"}
+              color={isFocused ? "#0500A0" : "#d4d4d8"}
             />
           </TouchableOpacity>
         )}

@@ -16,7 +16,7 @@ const onboardingData = [
       "Experience the biggest cultural fest of IIT Kanpur with amazing events, performances, and competitions",
     icon: "musical-notes",
     // Primary Gradient (Reddish Brown)
-    color: ["#6c3231", "#8a4544"],
+color: ["#0500A0", "#7D6096"],
   },
   {
     id: 2,
@@ -25,7 +25,7 @@ const onboardingData = [
       "Get real-time notifications about schedule changes, event reminders, and important announcements",
     icon: "notifications",
     // Secondary Gradient (Dark Blue)
-    color: ["#2d415c", "#3e5675"],
+color: ["#0500A0", "#7D6096"],
   },
   {
     id: 3,
@@ -34,7 +34,7 @@ const onboardingData = [
       "Browse through schedules, book tickets, and create your personalized event calendar",
     icon: "calendar",
     // Highlight Gradient (Orange)
-    color: ["#cc6e33", "#ff8a40"],
+color: ["#0500A0", "#7D6096"],
   },
 ];
 
@@ -65,8 +65,8 @@ export default function OnboardingScreen() {
       {/* Skip Button */}
       <View className="w-full flex justify-end items-end p-5 z-10">
         <TouchableOpacity onPress={handleSkip} className="px-4  py-2">
-          <Text className="text-neutral-900 text-base font-medium font-sans">
-            Skip
+          <Text className="text-[#0500A0] text-base  font-bold font-sans">
+            Skip >>
           </Text>
         </TouchableOpacity>
       </View>
@@ -77,7 +77,7 @@ export default function OnboardingScreen() {
         loop={false}
         // Pagination Dots
         dot={<View className="w-8 h-2 mx-1 bg-neutral-100/20 rounded-full" />}
-        activeDot={<View className="w-8 h-2 mx-1 bg-highlight rounded-full" />}
+        activeDot={<View className="w-8 h-2 mx-1 bg-[#7D6096] rounded-full" />}
         onIndexChanged={(index) => setActiveIndex(index)}
         containerStyle={{ flex: 1 }}
       >
@@ -94,10 +94,10 @@ export default function OnboardingScreen() {
               <Ionicons name={item.icon as any} size={72} color="#fff" />
             </LinearGradient>
 
-            <Text className="text-4xl font-bold text-white text-center mb-6 font-sans">
+            <Text className="text-4xl font-bold text-[#7D6096] text-center mb-6 font-sans">
               {item.title}
             </Text>
-            <Text className="text-lg text-neutral-200 text-center leading-7 font-sans">
+            <Text className="text-lg text-[#0500A0] text-center leading-7 font-sans">
               {item.description}
             </Text>
           </View>
@@ -114,10 +114,10 @@ export default function OnboardingScreen() {
         >
           <LinearGradient
             // Highlight Gradient for Main Button
-            colors={["#ff8a40", "#ffad75"]}
+          colors={["#0500A0", "#7D6096"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
-            className="py-4 rounded-xl items-center shadow-lg shadow-highlight/20 overflow-hidden"
+            className="py-4 rounded-xl items-center shadow-lg shadow-[#7D6096] overflow-hidden"
           >
             <Text className="text-white text-lg font-bold font-sans">
               {isLastSlide ? "Get Started" : "Next"}

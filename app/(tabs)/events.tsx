@@ -1,6 +1,4 @@
 import React, { useMemo, useState } from "react";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
-
 import {
   View,
   Text,
@@ -8,6 +6,7 @@ import {
   TouchableOpacity,
   SafeAreaView,
   StatusBar,
+  Platform,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Ionicons } from "@expo/vector-icons";
@@ -57,29 +56,32 @@ const Events = () => {
     <View className="flex-1 bg-white">
       <StatusBar barStyle="light-content" />
 
-      {/* ✅ SAME HEADER LIKE HOME */}
+      {/* ✅ FIX 1: SafeArea should wrap header properly */}
       <LinearGradient
         colors={[COLORS.blue, COLORS.purple]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
-        className="px-6 pt-16 pb-16"
+        style={{
+          paddingTop: Platform.OS === "ios" ? 60 : 55,
+          paddingBottom: 70,
+          paddingHorizontal: 24,
+        }}
       >
         <SafeAreaView>
           {/* Top Bar */}
           <View className="flex-row justify-between items-center mb-6">
             <View>
-              <Text className="text-white text-sm font-sans">
-               Welcome to
-
-              </Text>
+              <Text className="text-white text-sm font-sans">Explore all</Text>
               <Text className="text-white text-3xl font-bold font-sans mt-1">
-               Abhivyakti'26
+                Events
               </Text>
             </View>
 
-            {/* Right Icon */}
-            <TouchableOpacity className="relative bg-white/20 p-3 rounded-full">
-<MaterialCommunityIcons name="party-popper" size={24} color="white" />
+            <TouchableOpacity
+              activeOpacity={0.8}
+              className="bg-white/20 p-3 rounded-full"
+            >
+              <Ionicons name="calendar-outline" size={24} color="white" />
             </TouchableOpacity>
           </View>
 
@@ -89,25 +91,27 @@ const Events = () => {
               <View className="bg-white/25 p-2 rounded-lg">
                 <Ionicons name="sparkles" size={20} color="white" />
               </View>
+
               <Text className="text-white font-bold ml-3 font-sans text-base">
-                Abhivyakti'26 Events
+                March 20-21, 2026
               </Text>
             </View>
 
             <Text className="text-white/90 text-sm mt-2 font-sans">
-              Explore all categories and mentors for this year’s festival.
+              Explore all Abhivyakti events.
             </Text>
           </View>
         </SafeAreaView>
       </LinearGradient>
 
-      {/* ✅ SAME SCROLL LAYOUT LIKE HOME */}
-      <View style={{ flex: 1, backgroundColor: "#fff" }}>
+      {/* ✅ FIX 2: This wrapper makes iPhone look SAME as Android */}
+      <View className="flex-1 bg-white -mt-10 rounded-t-[30px] overflow-hidden">
         <ScrollView
-          style={{ backgroundColor: "#fff" }}
-          className="flex-1 rounded-t-[30px]"
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingTop: 24, paddingBottom: 120 }}
+          contentContainerStyle={{
+            paddingTop: 24,
+            paddingBottom: 170, // ✅ FIX 3: tab bar safe padding
+          }}
         >
           <View className="px-6">
             {/* SECTION 1: Event Info */}
@@ -132,11 +136,14 @@ const Events = () => {
                 Mentor
               </Text>
 
-              {/* Category Buttons */}
+              {/* ✅ FIX 4: Mentor buttons scroll properly and not cut on iPhone */}
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
-                contentContainerStyle={{ paddingBottom: 10 }}
+                contentContainerStyle={{
+                  paddingBottom: 10,
+                  paddingRight: 30, // 👈 makes last button visible fully
+                }}
               >
                 {categories.map((item) => {
                   const isActive = active === item.key;
@@ -146,14 +153,23 @@ const Events = () => {
                       key={item.key}
                       onPress={() => setActive(item.key)}
                       activeOpacity={0.85}
-                      className="mr-3"
+                      style={{ marginRight: 12 }}
                     >
                       {isActive ? (
                         <LinearGradient
                           colors={[COLORS.blue, COLORS.purple]}
                           start={{ x: 0, y: 0 }}
                           end={{ x: 1, y: 0 }}
-                          className="px-5 py-3 rounded-full flex-row items-center"
+                          style={{
+                            paddingHorizontal: 18,
+                            paddingVertical: 12,
+                            borderRadius: 999,
+                            flexDirection: "row",
+                            alignItems: "center",
+
+                            // ✅ FIX 5: This stops iPhone rectangle bug
+                            overflow: "hidden",
+                          }}
                         >
                           <Ionicons
                             name={item.icon as any}
@@ -165,7 +181,18 @@ const Events = () => {
                           </Text>
                         </LinearGradient>
                       ) : (
-                        <View className="px-5 py-3 rounded-full border border-[#E0E0E0] bg-white flex-row items-center">
+                        <View
+                          style={{
+                            paddingHorizontal: 18,
+                            paddingVertical: 12,
+                            borderRadius: 999,
+                            borderWidth: 1,
+                            borderColor: COLORS.border,
+                            backgroundColor: "white",
+                            flexDirection: "row",
+                            alignItems: "center",
+                          }}
+                        >
                           <Ionicons
                             name={item.icon as any}
                             size={16}
@@ -201,13 +228,13 @@ const Events = () => {
               </View>
             </View>
 
-            {/* SECTION 3: Upcoming Events (like Home) */}
+            {/* SECTION 3: Upcoming Events */}
             <View className="mb-6">
               <View className="flex-row justify-between items-center mb-4">
                 <Text className="text-[#212121] text-xl font-bold font-sans">
                   Upcoming Events
                 </Text>
-                <TouchableOpacity>
+                <TouchableOpacity activeOpacity={0.7}>
                   <Text className="text-[#0500A0] font-sans font-bold">
                     View All →
                   </Text>
@@ -215,7 +242,10 @@ const Events = () => {
               </View>
 
               {/* Card 1 */}
-              <TouchableOpacity className="bg-white rounded-2xl mb-4 border border-[#E0E0E0] overflow-hidden shadow-sm">
+              <TouchableOpacity
+                activeOpacity={0.85}
+                className="bg-white rounded-2xl mb-4 border border-[#E0E0E0] overflow-hidden shadow-sm"
+              >
                 <View className="p-5">
                   <View className="flex-row items-start">
                     <LinearGradient
@@ -263,7 +293,10 @@ const Events = () => {
               </TouchableOpacity>
 
               {/* Card 2 */}
-              <TouchableOpacity className="bg-white rounded-2xl mb-4 border border-[#E0E0E0] overflow-hidden shadow-sm">
+              <TouchableOpacity
+                activeOpacity={0.85}
+                className="bg-white rounded-2xl mb-4 border border-[#E0E0E0] overflow-hidden shadow-sm"
+              >
                 <View className="p-5">
                   <View className="flex-row items-start">
                     <LinearGradient

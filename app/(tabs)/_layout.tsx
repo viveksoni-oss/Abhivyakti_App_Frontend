@@ -8,9 +8,10 @@ export default function TabsLayout() {
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: "#ffffff", // White for active
-        tabBarInactiveTintColor: "#a3a3a3", // neutral-400 for inactive
+        tabBarInactiveTintColor: "#e5e5e5", // neutral-400 for inactive
         tabBarStyle: {
-          backgroundColor: "#262626", // neutral-800 dark background
+          backgroundColor: "#140eb6cb",
+ // neutral-800 dark background
           borderTopWidth: 0,
           height: "auto",
           paddingBottom: 12,

@@ -86,69 +86,72 @@ const Home = () => {
   };
 
   return (
-    <View className="flex-1 bg-white">
-      <StatusBar barStyle="light-content" />
+    <SafeAreaView className="flex-1 bg-white">
+      {/* ✅ Perfect for iPhone + Android */}
+<StatusBar barStyle="light-content" backgroundColor="#0500A0" />
 
-      {/* Fixed Header Section with Gradient */}
+      {/* Header Section with Gradient */}
       <LinearGradient
         colors={["#0500A0", "#7D6096"]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
-        className="px-6 pt-16 pb-16"
+className="px-6 pt-20 pb-10"
       >
-        <SafeAreaView>
-          {/* Top Bar */}
-          <View className="flex-row justify-between items-center mb-6">
-            <View>
-              <Text className="text-white text-sm font-sans">Welcome to</Text>
-              <Text className="text-white text-3xl font-bold font-sans mt-1">
-                Abhivyakti'26
-              </Text>
-            </View>
-
-            {/* Notification Bell */}
-            <TouchableOpacity className="relative bg-white/20 p-3 rounded-full">
-              <Ionicons name="notifications-outline" size={24} color="white" />
-              {notificationCount > 0 && (
-                <View className="absolute -top-1 -right-1 bg-[#AC5698] rounded-full w-6 h-6 items-center justify-center border-2 border-white">
-                  <Text className="text-white text-xs font-bold">
-                    {notificationCount}
-                  </Text>
-                </View>
-              )}
-            </TouchableOpacity>
-          </View>
-
-          {/* Event Info Card */}
-          <View className="bg-white/15 rounded-2xl p-4 border border-white/30">
-            <View className="flex-row items-center">
-              <View className="bg-white/25 p-2 rounded-lg">
-                <Ionicons name="calendar" size={20} color="white" />
-              </View>
-              <Text className="text-white font-bold ml-3 font-sans text-base">
-                January 17-19, 2026
-              </Text>
-            </View>
-            <Text className="text-white/90 text-sm mt-2 font-sans">
-              IIT Kanpur's Annual Startup & Innovation Festival
+        {/* Top Bar */}
+        <View className="flex-row justify-between items-center mb-6">
+          <View>
+            <Text className="text-white text-sm font-sans">Welcome to</Text>
+            <Text className="text-white text-3xl font-bold font-sans mt-1">
+              Abhivyakti'26
             </Text>
           </View>
-        </SafeAreaView>
+
+          {/* Notification Bell */}
+          <TouchableOpacity
+            activeOpacity={0.9}
+            className="relative bg-white/20 p-3 rounded-full"
+          >
+            <Ionicons name="notifications-outline" size={24} color="white" />
+            {notificationCount > 0 && (
+              <View className="absolute -top-1 -right-1 bg-[#AC5698] rounded-full w-6 h-6 items-center justify-center border-2 border-white">
+                <Text className="text-white text-xs font-bold">
+                  {notificationCount}
+                </Text>
+              </View>
+            )}
+          </TouchableOpacity>
+        </View>
+
+        {/* Event Info Card */}
+        <View className="bg-white/15 rounded-2xl p-4 border border-white/30">
+          <View className="flex-row items-center">
+            <View className="bg-white/25 p-2 rounded-lg">
+              <Ionicons name="calendar" size={20} color="white" />
+            </View>
+            <Text className="text-white font-bold ml-3 font-sans text-base">
+              January 17-19, 2026
+            </Text>
+          </View>
+          <Text className="text-white/90 text-sm mt-2 font-sans">
+            IIT Kanpur's Annual Startup & Innovation Festival
+          </Text>
+        </View>
       </LinearGradient>
 
       {/* Scrollable Content */}
-<View style={{ flex: 1, backgroundColor: "#fff" }}>
-       <ScrollView
-  style={{ backgroundColor: "#fff" }}
-  className="flex-1 rounded-t-[30px]"
-  showsVerticalScrollIndicator={false}
-  contentContainerStyle={{ paddingTop: 24, paddingBottom: 120 }}
->
-
+      <View className="flex-1 bg-white">
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          className="flex-1 bg-white rounded-t-[30px]"
+          contentContainerStyle={{
+            paddingTop: 24,
+            paddingBottom: 160,
+          }}
+        >
           <View className="px-6">
             {/* Quick Actions */}
             <View className="flex-row justify-between mb-6">
-              <TouchableOpacity className="flex-1 mr-2">
+              <TouchableOpacity activeOpacity={0.9} className="flex-1 mr-2">
                 <View className="rounded-2xl p-5 bg-white border border-[#E0E0E0] shadow-sm">
                   <View className="bg-[#0500A0]/10 w-12 h-12 rounded-xl items-center justify-center mb-3">
                     <Ionicons
@@ -166,7 +169,7 @@ const Home = () => {
                 </View>
               </TouchableOpacity>
 
-              <TouchableOpacity className="flex-1 ml-2">
+              <TouchableOpacity activeOpacity={0.9} className="flex-1 ml-2">
                 <View className="rounded-2xl p-5 bg-white border border-[#E0E0E0] shadow-sm">
                   <View className="bg-[#0500A0]/10 w-12 h-12 rounded-xl items-center justify-center mb-3">
                     <Ionicons name="ticket-outline" size={24} color="#0500A0" />
@@ -187,7 +190,7 @@ const Home = () => {
                 <Text className="text-[#212121] text-xl font-bold font-sans">
                   Upcoming Events
                 </Text>
-                <TouchableOpacity>
+                <TouchableOpacity activeOpacity={0.9}>
                   <Text className="text-[#0500A0] font-sans font-bold">
                     View All →
                   </Text>
@@ -195,7 +198,10 @@ const Home = () => {
               </View>
 
               {/* Event Card 1 */}
-              <TouchableOpacity className="bg-white rounded-2xl mb-4 border border-[#E0E0E0] overflow-hidden shadow-sm">
+              <TouchableOpacity
+                activeOpacity={0.9}
+                className="bg-white rounded-2xl mb-4 border border-[#E0E0E0] overflow-hidden shadow-sm"
+              >
                 <View className="p-5">
                   <View className="flex-row items-start">
                     <LinearGradient
@@ -241,7 +247,10 @@ const Home = () => {
               </TouchableOpacity>
 
               {/* Event Card 2 */}
-              <TouchableOpacity className="bg-white rounded-2xl mb-4 border border-[#E0E0E0] overflow-hidden shadow-sm">
+              <TouchableOpacity
+                activeOpacity={0.9}
+                className="bg-white rounded-2xl mb-4 border border-[#E0E0E0] overflow-hidden shadow-sm"
+              >
                 <View className="p-5">
                   <View className="flex-row items-start">
                     <LinearGradient
@@ -283,7 +292,7 @@ const Home = () => {
                     </View>
                   </View>
                 </View>
-                 <View className="h-1 bg-[#AC5698]" />
+                <View className="h-1 bg-[#AC5698]" />
               </TouchableOpacity>
             </View>
 
@@ -293,7 +302,10 @@ const Home = () => {
                 Share Your Feedback
               </Text>
 
-              <TouchableOpacity className="bg-white rounded-2xl p-5 border border-[#E0E0E0] shadow-sm">
+              <TouchableOpacity
+                activeOpacity={0.9}
+                className="bg-white rounded-2xl p-5 border border-[#E0E0E0] shadow-sm"
+              >
                 <View className="flex-row items-center justify-between">
                   <View className="flex-row items-center flex-1">
                     <LinearGradient
@@ -375,8 +387,8 @@ const Home = () => {
       </View>
 
       {/* Test Notification Button - Fixed at Bottom */}
-      <View className="absolute bottom-24 left-6 right-6">
-        <TouchableOpacity onPress={sendTestNotification} activeOpacity={0.85}>
+      <View className="absolute bottom-6 left-6 right-6">
+        <TouchableOpacity onPress={sendTestNotification} activeOpacity={0.9}>
           <LinearGradient
             colors={["#0500A0", "#7D6096"]}
             start={{ x: 0, y: 0 }}
@@ -391,7 +403,7 @@ const Home = () => {
           </LinearGradient>
         </TouchableOpacity>
       </View>
-    </View>
+    </SafeAreaView>
   );
 };
 
