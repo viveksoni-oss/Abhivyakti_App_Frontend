@@ -12,7 +12,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { BlurView } from "expo-blur";
 import { useRouter } from "expo-router";
 // @ts-ignore
-import LogoImage from "../../assets/images/Abhivyakti_Logo.png";
+// import LogoImage from "../../assets/images/Abhivyakti_Logo.png";
 import BackgroundDecoration from "../../components/common/BackgroundDecoration";
 import CustomButton from "../../components/common/CustomButton";
 import InputField from "../../components/common/InputField";
@@ -91,7 +91,7 @@ export default function SignUpScreen() {
 
   const renderFormContent = () => (
     <>
-      <Text className="text-2xl font-bold text-neutral-100 mb-6 font-sans">
+      <Text className="text-2xl font-bold text-[#423eb4] mb-6 font-sans">
         Create Your Account
       </Text>
 
@@ -153,12 +153,13 @@ export default function SignUpScreen() {
       <CustomButton title="Sign Up" onPress={onSubmit} className="mb-6" />
 
       <View className="flex-row justify-center">
-        <Text className="text-neutral-300 font-sans">
+        <Text className="text-[#0500A0] font-sans">
           Already have an account?{" "}
         </Text>
         <TouchableOpacity onPress={() => router.back()} activeOpacity={0.7}>
-          <Text className="text-highlight font-bold font-sans">Sign In</Text>
+          <Text className="text-[#0500A0] font-bold font-sans">Sign In</Text>
         </TouchableOpacity>
+
       </View>
     </>
   );
@@ -180,25 +181,25 @@ export default function SignUpScreen() {
         >
           {/* Header Section */}
           <View className="relative w-full h-[320px] items-center justify-center px-6 pt-12">
-            <LinearGradient
+            {/* <LinearGradient
               colors={["#6c3231", "#8a4544"]}
               className="w-32 h-32 rounded-3xl items-center justify-center shadow-2xl shadow-primary/50"
-            >
-              <Image
+            > */}
+              {/* <Image
                 source={LogoImage}
                 className="w-20 h-20"
                 resizeMode="contain"
-              />
-            </LinearGradient>
+              /> */}
+            {/* </LinearGradient> */}
 
-            <Text className="text-4xl font-bold text-white mt-8 font-sans">
+            <Text className="text-4xl font-bold text-[#0500A0] mt-8 font-sans">
               Abhivyakti
             </Text>
-            <Text className="text-neutral-900 text-lg mt-2 font-sans tracking-widest uppercase">
+            <Text className="text-[#0500A0] text-lg font-sans tracking-widest uppercase">
               IIT Kanpur
             </Text>
 
-            <Text className="text-2xl text-white font-semibold absolute bottom-8 left-8 font-sans">
+            <Text className="text-2xl text-[#270e85bb] font-semibold absolute bottom-8 font-sans">
               Join Us Today 🎉
             </Text>
           </View>

@@ -9,10 +9,10 @@ import {
   KeyboardAvoidingView,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
-import { BlurView } from "expo-blur";
+// import { BlurView } from "expo-blur";
 import { useRouter } from "expo-router";
 // @ts-ignore
-import LogoImage from "../../assets/images/Abhivyakti_Logo.png";
+// import LogoImage from "../../assets/images/Abhivyakti_Logo.png";
 import BackgroundDecoration from "../../components/common/BackgroundDecoration";
 import CustomButton from "../../components/common/CustomButton";
 import InputField from "../../components/common/InputField";
@@ -64,7 +64,7 @@ export default function SignInScreen() {
 
   const renderFormContent = () => (
     <>
-      <Text className="text-2xl font-bold text-white mb-6 font-sans">
+      <Text className="text-2xl font-bold text-[#140eb6cb] mb-6 font-sans">
         Sign In to Continue
       </Text>
 
@@ -100,7 +100,7 @@ export default function SignInScreen() {
       />
 
       <TouchableOpacity className="items-end mb-6" activeOpacity={0.7}>
-        <Text className="text-neutral-200 text-sm font-medium font-sans">
+        <Text className="text-[#1009d3dc] text-sm font-medium font-sans">
           Forgot Password?
         </Text>
       </TouchableOpacity>
@@ -108,21 +108,21 @@ export default function SignInScreen() {
       <CustomButton title="Sign In" onPress={onSubmit} className="mb-6" />
 
       <View className="flex-row justify-center">
-        <Text className="text-neutral-200 font-sans">
+        <Text className="text-[#140eb6cb]  font-sans">
           Don't have an account?{" "}
         </Text>
         <TouchableOpacity
           onPress={() => router.push("/(auth)/signup")}
           activeOpacity={0.7}
         >
-          <Text className="text-highlight font-bold font-sans">Sign Up</Text>
+          <Text className="text-[#0500A0] font-bold font-sans">Sign Up</Text>
         </TouchableOpacity>
       </View>
     </>
   );
 
   return (
-    <View className="flex-1 bg-neutral-900">
+    <View className="flex-1 bg-[#140eb6cb] ">
       <BackgroundDecoration />
 
       <KeyboardAvoidingView
@@ -138,26 +138,26 @@ export default function SignInScreen() {
         >
           {/* Header Section */}
           <View className="relative w-full h-[320px] items-center justify-center px-6 pt-12">
-            <LinearGradient
+            {/* <LinearGradient
               colors={["#6c3231", "#8a4544"]}
               className="w-32 h-32 rounded-3xl items-center justify-center shadow-2xl shadow-primary/50"
-            >
-              <Image
+            > */}
+              {/* <Image
                 source={LogoImage}
                 className="w-20 h-20"
                 resizeMode="contain"
-              />
-            </LinearGradient>
+              /> */}
+            {/* </LinearGradient> */}
 
-            <Text className="text-4xl font-bold text-white mt-8 font-sans">
+            <Text className="text-4xl font-bold text-[#140eb6cb] mt-9 font-sans">
               Abhivyakti
             </Text>
-            <Text className="text-neutral-200 text-lg mt-2 font-sans tracking-widest uppercase">
+            <Text className="text-[#140eb6cb]  text-lg mt-2 font-sans tracking-widest uppercase">
               IIT Kanpur
             </Text>
 
-            <Text className="text-2xl text-white font-semibold absolute bottom-8 left-8 font-sans">
-              Welcome Back 👋
+            <Text className="text-2xl text-[#140eb6cb]  font-medium   text-center absolute bottom-2  font-sans">
+              Welcome Back
             </Text>
           </View>
 
@@ -168,11 +168,8 @@ export default function SignInScreen() {
                 {renderFormContent()}
               </View>
             ) : (
-              <BlurView
-                intensity={30}
-                tint="dark"
-                experimentalBlurMethod="dimezisBlurView"
-                className="rounded-3xl overflow-hidden"
+              <View
+                className="rounded-3xl bg-white/50 overflow-hidden"
               >
                 <LinearGradient
                   colors={[
@@ -183,7 +180,7 @@ export default function SignInScreen() {
                 >
                   {renderFormContent()}
                 </LinearGradient>
-              </BlurView>
+              </View>
             )}
           </View>
         </ScrollView>

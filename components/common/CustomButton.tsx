@@ -20,21 +20,21 @@ export default function CustomButton({
       activeOpacity={0.8}
       // Combine external classes with base structure
       className={clsx(
-        "w-full shadow-lg shadow-highlight/40 rounded-xl",
+        "w-full shadow-lg shadow-[#0500A0]/40 rounded-2xl",
         className
       )}
     >
       <LinearGradient
-        colors={["#ff8a40", "#ffad75"]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 0 }}
-        // Rounded-2xl (20px) applied directly here
-        className="py-4 rounded-2xl overflow-hidden items-center justify-center"
-      >
-        <Text className="text-white text-lg font-bold font-sans tracking-wide">
-          {title}
-        </Text>
-      </LinearGradient>
+  colors={["#0500A0", "#7D6096"]}
+  start={{ x: 0, y: 0 }}
+  end={{ x: 1, y: 0 }}
+  className="py-4 rounded-2xl items-center"
+>
+  <Text className="text-white font-bold text-base font-sans">
+    Sign In
+  </Text>
+</LinearGradient>
+
     </TouchableOpacity>
   );
 }
